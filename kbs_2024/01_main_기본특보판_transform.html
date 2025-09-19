@@ -10,10 +10,11 @@
 	<link rel="stylesheet" href="./css/swiper-bundle.min.css" />
 	<link rel="stylesheet" href="./css/style.css" />
 	<style>
+		
 		/* Transform Scale을 위한 추가 CSS */
 		body {
 			margin: 0;
-			overflow: hidden; /* 스케일로 인한 스크롤 방지 */
+			/* overflow: hidden; 스케일로 인한 스크롤 방지 */
 		}
 
 		.scale-container {
@@ -21,6 +22,7 @@
 			width: 1920px; /* 기준 너비 */
 			height: 1080px; /* 고정 높이 */
 		}
+	
 	</style>
 </head>
 <body>
@@ -777,8 +779,8 @@
 		const container = document.querySelector('.scale-container');
 
 		function updateScale() {
-			// 가로 기준으로 스케일
-			const scale = window.innerWidth >= baseWidth ? window.innerWidth / baseWidth : 1;
+			// 가로 기준으로 스케일 (확대/축소)
+			const scale = window.innerWidth / baseWidth;
 
 			container.style.transform = `scale(${scale})`;
 			container.style.transformOrigin = 'top left';
