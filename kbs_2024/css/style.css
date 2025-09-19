@@ -1,0 +1,2830 @@
+/* Reset & Common Styles */
+@import url(./fonts.css);
+@import url(./custom-animate.css);
+@import url(./legend.css);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.4;
+}
+
+html,
+body {
+  overflow: hidden;
+  height: 100%;
+  font-family: 'Spoqa Han Sans Neo', sans-serif;
+  background-color: #18171D;
+  color: white;
+  word-break: keep-all;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+blockquote,
+q {
+  quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: '';
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  border: none;
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:root {
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-light: 400;
+
+  /* 241210 컬러변수 추가 : 
+  리스트 컬러가 박스와 다른 타입이 있어서 변수 따로 추가 */
+  /* 태풍 */
+  --typoon: #CE0F1B;
+  --typoon-alert: #CE0F1B;
+  /* 경보 */
+  --typoon-warning: #E9747C;
+  /* 주의보 */
+
+  /* 폭풍해일 */
+  --tsunami: #AA1AD5;
+  --tsunami-alert: #AA1BD4;
+  /* 경보 */
+  --tsunami-warning: #DA8EF0;
+  /* 주의보 */
+
+  /* 건조 */
+  --dry: #FF6200;
+  --dry-alert: #FF6201;
+  /* 경보 */
+  --dry-warning: #F6A270;
+  /* 주의보 */
+
+  /* 황사 */
+  --dust: #EDAD00;
+  --dust-alert: #EDAD00;
+  /* 경보 */
+  --dust-warning: #FFE9AA;
+  /* 주의보 */
+
+  /* 대설 */
+  --snow: #FC2293;
+  --snow-alert: #FF16C2;
+  /* 경보 */
+  --snow-warning: #FF83E0;
+  /* 주의보 */
+
+  /* 한파 */
+  --cold: #4763FF;
+  --cold-alert: #2B2BDB;
+  /* 경보 */
+  --cold-warning: #8D8FD9;
+  /* 주의보 */
+
+  /* 호우 */
+  --rain: #039DFF;
+  --rain-alert: #039DFF;
+  /* 경보 */
+  --rain-warning: #7FD2FD;
+  /* 주의보 */
+
+  /* 폭염 */
+  --heat: #6118D1;
+  --heat-alert: #6018D1;
+  /* 경보 */
+  --heat-warning: #AC7CDC;
+  /* 주의보 */
+
+  /* 풍랑 */
+  --storm: #0345FF;
+  --storm-alert: #0145FF;
+  /* 경보 */
+  --storm-warning: #74A3FE;
+  /* 주의보 */
+
+  /* 강풍 */
+  --wind: #039B15;
+  --wind-alert: #039B15;
+  /* 경보 */
+  --wind-warning: #8FEC90;
+  /* 주의보 */
+
+  --color-font-good: #1BC688;
+  --color-font-alert: #DC1011;
+  --color-font-warning: #E96B06;
+
+  /* fire  */
+  --color-fire-attention: #40A2EF;
+  /* 관심  */
+  --color-fire-caution: #F9D824;
+  /* 주의  */
+  --color-fire-warning: #F56A2A;
+  /* 경계  */
+  --color-fire-danger: #E43837;
+  /* 심각  */
+
+  --color-dust-good: #4EDFFB;
+  --color-dust-average: #48F68E;
+  --color-dust-bad: #F7941D;
+  --color-dust-very-bad: #D92A42;
+
+  --color-main-dust-good: #33BBFF;
+  --color-main-dust-moderate: #00BA69;
+  --color-main-dust-bad: #F5A924;
+  --color-main-dust-verybad: #DD4F4A;
+
+  --panel-bg-dark: #000;
+  --panel-bg-gray: #0E0D13;
+  --panel-bg-light-gray: #212028;
+  --panel-bg-light-gray-alpha: rgba(53, 53, 63, 0.8);
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.all-wrap {
+  overflow-y: auto;
+  background: #18171D;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+}
+
+/* Main Layout */
+.main {
+  display: flex;
+  flex: 1;
+  gap: 0.85%;
+  /* ~ 16px */
+  padding: 0 16px 16px;
+}
+
+/* gap 16px > 0.85% */
+.main.-main .left-panel,
+.main.-main .right-panel {
+  width: 28%;
+}
+
+.main.-dust {
+  flex-wrap: nowrap;
+}
+
+.main.-dust .left-panel,
+.main.-dust .right-panel {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  width: calc(100% / 2 - 8px);
+  column-gap: 8px;
+  row-gap: 16px;
+}
+
+.main.-dust .map-panel {
+  width: calc(64% - 4px);
+  height: calc(100% - 285px);
+}
+
+.main.-dust .map-right-panel {
+  display: flex;
+  flex-direction: column;
+  width: calc(36% - 4px);
+}
+
+.map-right-panel .container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  min-width: 400px;
+  width: 21.2%;
+}
+
+.map-panel {
+  position: relative;
+  height: 100%;
+  width: 42.4%;
+  background-color: #191B2E;
+  transition: width .2s ease-in-out;
+}
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+  width: 34.7%;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 16px;
+  height: 94px;
+  min-height: 94px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  gap: 10px;
+  font-size: 0;
+  font-weight: 700;
+}
+
+.header-logo>img {
+  max-height: 25px;
+  width: auto;
+}
+
+.header-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-alert-text {
+  position: relative;
+  color: #fff;
+  font-size: 24px;
+  font-weight: var(--font-weight-medium);
+}
+
+.header-alert-text::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #FFC916;
+}
+
+.header-alert-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  color: #000;
+  font-size: 28px;
+  background: #FFC916;
+  font-weight: var(--font-weight-bold);
+  border-radius: 27px;
+}
+
+/* News Banner */
+.news-container {
+  display: flex;
+  background: rgba(55, 55, 63, 0.6);
+  height: 54px;
+  margin: 0 16px 16px;
+}
+
+.news-container .swiper {
+  height: 100%;
+}
+
+.news-swiper {
+  margin: 0;
+}
+
+.news-container .swiper-slide {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.news-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 30px;
+  background: #5C6076;
+  margin-right: 28px;
+  font-size: 22px;
+}
+
+.news-text {
+  font-size: 20px;
+}
+
+.weather-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 28px 24px;
+  background: var(--panel-bg-light-gray-alpha);
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.weather-title {
+  font-size: 28px;
+}
+
+.weather-city {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.weather-city-state {
+  font-size: 18px;
+  color: #fff;
+  margin-left: auto;
+}
+
+.weather-icon {
+  display: inline-block;
+  margin-right: 12px;
+  width: 60px;
+  height: 50px;
+}
+
+/* 날씨 아이콘 */
+.weather-icon.-sunny {
+  background: url(../assets/images/sunny.png) no-repeat 50% 50%;
+}
+
+/* 맑음 */
+.weather-icon.-sunny {
+  background: url(../assets/images/sunny.png) no-repeat 50% 50%;
+}
+
+/* 맑음 */
+.weather-icon.-sunny-cloudy {
+  background: url(../assets/images/sunny-cloudy.png) no-repeat 50% 50%;
+}
+
+/* 구름조금 (낮) */
+.weather-icon.-mostly-cloudy {
+  background: url(../assets/images/mostly-cloudy.png) no-repeat 50% 50%;
+}
+
+/* 구름많음 (낮) */
+.weather-icon.-cloudy {
+  background: url(../assets/images/cloudy.png) no-repeat 50% 50%;
+}
+
+/* 흐림 */
+.weather-icon.-rainy {
+  background: url(../assets/images/rainy.png) no-repeat 50% 50%;
+}
+
+/* 비 */
+.weather-icon.-snow {
+  background: url(../assets/images/snow.png) no-repeat 50% 50%;
+}
+
+/* 눈 */
+.weather-icon.-rain-snow {
+  background: url(../assets/images/rain-snow.png) no-repeat 50% 50%;
+}
+
+/* 비 또는 눈 */
+.weather-icon.-snow-rain {
+  background: url(../assets/images/snow-rain.png) no-repeat 50% 50%;
+}
+
+/* 눈 또는 비 */
+.weather-icon.-thunderstorm {
+  background: url(../assets/images/thunderstorm.png) no-repeat 50% 50%;
+}
+
+/* 낙뢰 */
+.weather-icon.-fog {
+  background: url(../assets/images/fog.png) no-repeat 50% 50%;
+}
+
+/* 연무 */
+.weather-icon.-mist {
+  background: url(../assets/images/mist.png) no-repeat 50% 50%;
+}
+
+/* 안개 */
+.weather-icon.-dust {
+  background: url(../assets/images/dust.png) no-repeat 50% 50%;
+}
+
+/* 황사 */
+
+/* 야간 버전 */
+.weather-icon.-moon {
+  background: url(../assets/images/moon.png) no-repeat 50% 50%;
+}
+
+/* 맑음 (밤) */
+.weather-icon.-moon-cloudy {
+  background: url(../assets/images/moon-cloudy.png) no-repeat 50% 50%;
+}
+
+/* 구름조금 (밤) */
+.weather-icon.-moon-mostly-cloudy {
+  background: url(../assets/images/moon-mostly-cloudy.png) no-repeat 50% 50%;
+}
+
+/* 구름많음 (밤) */
+.weather-icon.-shower {
+  background: url(../assets/images/shower.png) no-repeat 50% 50%;
+}
+
+/* 소나기 */
+.weather-icon.-rain-heavy {
+  background: url(../assets/images/rain-heavy.png) no-repeat 50% 50%;
+}
+
+/* 가끔 비, 한때 비 */
+.weather-icon.-snow-heavy {
+  background: url(../assets/images/snow-heavy.png) no-repeat 50% 50%;
+}
+
+/* 가끔 눈, 한때 눈 */
+.weather-icon.-rain-snow-heavy {
+  background: url(../assets/images/rain-snow-heavy.png) no-repeat 50% 50%;
+}
+
+/* 가끔 비 또는 눈, 한때 비 또는 눈 */
+.weather-icon.-snow-rain-heavy {
+  background: url(../assets/images/snow-rain-heavy.png) no-repeat 50% 50%;
+}
+
+/* 가끔 눈 또는 비, 한때 눈 또는 비 */
+.weather-icon.-rain-drop {
+  background: url(../assets/images/rain-drop.png) no-repeat 50% 50%;
+}
+
+/* 빗방울 */
+.weather-icon.-snow-drop {
+  background: url(../assets/images/snow-drop.png) no-repeat 50% 50%;
+}
+
+/* 눈날림 */
+.weather-icon.-mist-heavy {
+  background: url(../assets/images/mist-heavy.png) no-repeat 50% 50%;
+}
+
+/* 박무 (짙은 안개) */
+
+.weather-city-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.weather-time-text {
+  display: inline-block;
+  font-size: 16px;
+  color: #C3C3C3;
+  margin-top: 5px;
+}
+
+.weather-city-text {
+  font-size: 50px;
+  font-weight: var(--font-weight-bold);
+}
+
+.weather-air-quality {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.weather-air-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.weather-label {
+  color: #BEC8D6;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.weather-air-value {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(24, 23, 29, 0.4);
+}
+
+.weather-air-value.-none {
+  justify-content: flex-start;
+}
+
+.weather-air-value.-none .weather-air-status,
+.weather-air-value.-none .weather-air-number {
+  display: none;
+}
+
+.weather-air-value.-good {
+  color: var(--color-main-dust-good);
+}
+
+.weather-air-value.-moderate {
+  color: var(--color-main-dust-moderate);
+}
+
+.weather-air-value.-bad {
+  color: var(--color-main-dust-bad);
+}
+
+.weather-air-value.-very-bad {
+  color: var(--color-main-dust-verybad);
+}
+
+.weather-air-value .weather-air-status {
+  font-size: 46px;
+  font-weight: var(--font-weight-bold);
+}
+
+.weather-air-value.-none .disaster-none-text {
+  display: flex;
+  font-size: 32px;
+  font-weight: var(--font-weight-bold);
+}
+
+.weather-air-value .weather-air-number {
+  font-size: 30px;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Value Display */
+.weather-value {
+  display: flex;
+  align-items: center;
+}
+
+.weather-value-number {
+  font-size: 56px;
+  font-weight: var(--font-weight-bold);
+}
+
+.weather-value-unit {
+  font-size: 24px;
+  margin: 19px 0 0 5px;
+}
+
+.weather-desc {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.weather-desc>p {
+  color: #C3C3C3;
+}
+
+.weather-desc>span {
+  color: #777777;
+}
+
+/* cctv container */
+.cctv-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  row-gap: 12px;
+  padding: 20px 25px;
+  width: 100%;
+  background: var(--panel-bg-light-gray);
+}
+
+.cctv-container .video-desc strong {
+  font-size: 22px;
+}
+
+.video-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.-main .cctv-container {
+  padding: 20px 24px;
+}
+
+.cctv-container .video-swiper-item {
+  display: flex;
+  width: 100%;
+  row-gap: 15px;
+  flex-direction: column;
+}
+
+.-snow .cctv-container .video-swiper-item,
+.-rain .cctv-container .video-swiper-item {
+  width: 100%;
+}
+
+.video-container .video-desc {
+  display: block;
+  text-align: right;
+}
+
+.video-wrap {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+  width: 100%;
+  /* background: #000;
+  border: 2px solid #000; */
+}
+
+.video-wrap>.video {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.video-desc {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 20px;
+}
+
+.video-desc.-center {
+  justify-content: center;
+}
+
+.video-desc.-right {
+  justify-content: flex-end;
+}
+
+
+.video-desc .text-description {
+  position: relative;
+  color: #BEC8D6;
+  font-size: 18px;
+  text-align: right;
+}
+
+/* .video-desc>p::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 4px;
+  height: 15px;
+  width: 1px;
+  background: #BEC8D6;
+} */
+
+/* Map Container */
+.-main .map-container {
+  height: 100%;
+}
+
+.map-container {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: calc(100% - 56px);
+}
+
+.map {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-timestamp {
+  z-index: 10;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 20px;
+}
+
+.map-timestamp-text {
+  font-size: 22px;
+}
+
+.map-timestamp-time {
+  font-size: 42px;
+  margin-top: 3px;
+  font-weight: var(--font-weight-medium);
+}
+
+/* disaster Cards */
+
+.disaster-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.disaster-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* 한파 */
+.disaster-content.-cold {
+  background-color: var(--cold);
+}
+
+.disaster-card .disaster-content.-cold .ticker-item.-alert {
+  color: var(--cold-alert);
+}
+
+.disaster-card .disaster-content.-cold .ticker-item.-warning {
+  color: var(--cold-warning);
+}
+
+/* 대설 */
+.disaster-content.-snow {
+  background-color: var(--snow);
+}
+
+.disaster-card .disaster-content.-snow .ticker-item.-alert {
+  color: var(--snow-alert);
+}
+
+.disaster-card .disaster-content.-snow .ticker-item.-warning {
+  color: var(--snow-warning);
+}
+
+/* 강풍 */
+.disaster-content.-wind {
+  background-color: var(--wind);
+}
+
+.disaster-card .disaster-content.-wind .ticker-item.-alert {
+  color: var(--wind-alert);
+}
+
+.disaster-card .disaster-content.-wind .ticker-item.-warning {
+  color: var(--wind-warning);
+}
+
+/* 건조 */
+.disaster-content.-dry {
+  background-color: var(--dry);
+}
+
+.disaster-card .disaster-content.-dry .ticker-item.-alert {
+  color: var(--dry-alert);
+}
+
+.disaster-card .disaster-content.-dry .ticker-item.-warning {
+  color: var(--dry-warning);
+}
+
+/* 황사 */
+.disaster-content.-dust {
+  background-color: var(--dust);
+}
+
+.disaster-card .disaster-content.-dust .ticker-item.-alert {
+  color: var(--dust-alert);
+}
+
+.disaster-card .disaster-content.-dust .ticker-item.-warning {
+  color: var(--dust-warning);
+}
+
+/* 폭염 */
+.disaster-content.-heat {
+  background-color: var(--heat);
+}
+
+.disaster-card .disaster-content.-heat .ticker-item.-alert {
+  color: var(--heat-alert);
+}
+
+.disaster-card .disaster-content.-heat .ticker-item.-warning {
+  color: var(--heat-warning);
+}
+
+/* 호우 */
+.disaster-content.-rain {
+  background-color: var(--rain);
+}
+
+.disaster-card .disaster-content.-rain .ticker-item.-alert {
+  color: var(--rain-alert);
+}
+
+.disaster-card .disaster-content.-rain .ticker-item.-warning {
+  color: var(--rain-warning);
+}
+
+/* 폭풍해일 */
+.disaster-content.-tsunami {
+  background-color: var(--tsunami);
+}
+
+.disaster-card .disaster-content.-tsunami .ticker-item.-alert {
+  color: var(--tsunami-alert);
+}
+
+.disaster-card .disaster-content.-tsunami .ticker-item.-warning {
+  color: var(--tsunami-warning);
+}
+
+/* 태풍 */
+.disaster-content.-typoon {
+  background-color: var(--typoon);
+}
+
+.disaster-card .disaster-content.-typoon .ticker-item.-alert {
+  color: var(--typoon-alert);
+}
+
+.disaster-card .disaster-content.-typoon .ticker-item.-warning {
+  color: var(--typoon-warning);
+}
+
+/* 풍랑 */
+.disaster-content.-storm {
+  background-color: var(--storm);
+}
+
+.disaster-card .disaster-content.-storm .ticker-item.-alert {
+  color: var(--storm-alert);
+}
+
+.disaster-card .disaster-content.-storm .ticker-item.-warning {
+  color: var(--storm-warning);
+}
+
+.disaster-content {
+  display: none;
+  padding: 3px;
+  flex: 1;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.disaster-content.-none.-cold,
+.disaster-content.-none.-snow,
+.disaster-content.-none.-wind,
+.disaster-content.-none.-dry,
+.disaster-content.-none.-dust,
+.disaster-content.-none.-heat,
+.disaster-content.-none.-rain,
+.disaster-content.-none.-tsunami,
+.disaster-content.-none.-typoon,
+.disaster-content.-none.-storm {
+  background: var(--panel-bg-light-gray);
+}
+
+/* 풍랑 */
+.disaster-content.-none .disaster-unit,
+.disaster-content.-none .disaster-bottom,
+.disaster-content.-none .disaster-list-container {
+  display: none;
+}
+
+.disaster-content .disaster-none-text {
+  display: none;
+  align-items: flex-end;
+  padding: 0 30px 10px 0;
+  height: 167px;
+  font-size: 26px;
+  color: #5A6167;
+  text-align: right;
+}
+
+.disaster-content.-none .disaster-none-text {
+  display: flex;
+  align-items: flex-end;
+}
+
+.disaster-top {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.disaster-unit {
+  margin-left: auto;
+  font-size: 16px;
+}
+
+.disaster-text-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.disaster-bottom {
+  text-align: right;
+}
+
+.disaster-text-desc {
+  margin-bottom: 2px;
+}
+
+.disaster-text.-large {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+}
+
+.disaster-text.-small {
+  font-size: 18px;
+}
+
+/* 한파 */
+.disaster-content.-cold .disaster-icon {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  background: url(../assets/images/ico-cold.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 대설 */
+.disaster-content.-snow .disaster-icon {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  background: url(../assets/images/ico-snow.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 강풍 */
+.disaster-content.-wind .disaster-icon,
+.grid-box.-wind .disaster-icon {
+  display: inline-block;
+  width: 35px;
+  height: 31px;
+  background: url(../assets/images/ico-wind.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 건조 */
+.disaster-content.-dry .disaster-icon {
+  display: inline-block;
+  width: 26px;
+  height: 38px;
+  background: url(../assets/images/ico-dry.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 황사 */
+.disaster-content.-dust .disaster-icon {
+  display: inline-block;
+  width: 38px;
+  height: 26px;
+  background: url(../assets/images/ico-dust.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 폭염 */
+.disaster-content.-heat .disaster-icon {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  background: url(../assets/images/ico-heat.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 호우 */
+.disaster-content.-rain .disaster-icon {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  background: url(../assets/images/ico-rain.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 폭풍해일 */
+.disaster-content.-tsunami .disaster-icon {
+  display: inline-block;
+  width: 32px;
+  height: 30px;
+  background: url(../assets/images/ico-tsunami.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 태풍 */
+.disaster-content.-typoon .disaster-icon {
+  display: inline-block;
+  width: 38px;
+  height: 27px;
+  background: url(../assets/images/ico-typoon.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 풍랑 */
+.disaster-content.-storm .disaster-icon {
+  display: inline-block;
+  width: 36px;
+  height: 33px;
+  background: url(../assets/images/ico-storm.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+.disaster-text-wrap {
+  width: 238px;
+  padding: 25px 18px 15px 30px;
+}
+
+.disaster-name {
+  font-size: 34px;
+}
+
+.disaster-title {
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.disaster-subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+
+.disaster-value {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: right;
+  min-width: 100px;
+}
+
+/* main */
+.disaster-content .disaster-list-container {
+  width: calc(100% - 238px - 6px);
+  height: auto;
+  background: var(--panel-bg-dark);
+}
+
+.disaster-content .disaster-list-container .ticker-wrap {
+  background: var(--panel-bg-dark);
+}
+
+.disaster-content .ticker-item {
+  min-height: 54px;
+  height: 54px;
+  background: var(--panel-bg-dark);
+}
+
+.disaster-content .ticker-item .value {
+  padding: 5px 10px;
+  font-size: 24px;
+}
+
+.ticker-item .badge+.value {
+  padding: 5px 10px 5px 18px;
+}
+
+/* 적설현황 페이지 스타일 */
+.left {
+  background-color: #2a2a2a;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.alert-count {
+  padding: 20px;
+}
+
+.count-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.count-number {
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.count-warning {
+  color: #ff4444;
+}
+
+.count-alert {
+  color: #ff8c00;
+}
+
+.snow-list {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.snow-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.container-content {
+  padding: 28px 30px;
+  background: var(--panel-bg-light-gray);
+  text-align: center;
+}
+
+.flex-1 .container-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  height: calc(100% - 56px);
+}
+
+.flex-1 .container-content .current-value {
+  width: 100%;
+}
+
+.flex-1 .container-content.-graph {
+  align-items: normal;
+}
+
+.container-content.-compare {
+  padding: 28px 0;
+}
+
+.container-content.-compare .detail-swiper.-min {
+  display: flex;
+  max-width: 270px;
+}
+
+.container-content.-compare .detail-swiper.-min .badge-value-number {
+  width: 100%;
+  display: block;
+  text-align: center;
+}
+
+.container-content.-img {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container-content.-list-st {
+  padding: 28px 30px;
+  background: var(--panel-bg-gray);
+  font-size: 26px;
+}
+
+.container-content.-chart {
+  padding: 30px 60px 30px 85px;
+}
+
+.container-content.-img .img-earthquake {
+  height: 460px;
+  width: auto;
+  object-fit: contain;
+}
+
+.current-container .video-container .video-desc {
+  padding: 20px 0 15px;
+  justify-content: center;
+  font-size: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.current-container .video-wrap {
+  height: 270px;
+}
+
+.current-container .value-top {
+  position: relative;
+}
+
+.value-text-unit {
+  position: absolute;
+  right: 0px;
+  top: 20px;
+  font-size: 18px;
+  color: #999999;
+}
+
+.value-text-unit .in-text-time {
+  margin-right: 5px;
+  color: #fff;
+  font-size: 18px;
+}
+
+.value-text-number {
+  font-size: 98px;
+  line-height: 1.4;
+  font-weight: var(--font-weight-bold);
+}
+
+.value-text-number>em {
+  font-style: normal;
+}
+
+.value-text-number.-small {
+  font-size: 28px;
+}
+
+.value-text-number>.all {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 50px;
+  color: #fff;
+  font-weight: var(--font-weight-medium);
+}
+
+.value-text-number>.unit {
+  font-size: 30px;
+  color: #999999;
+  font-weight: var(--font-weight-medium);
+}
+
+.value-text-location {
+  margin: -5px 0 12px;
+  font-size: 22px;
+}
+
+/* Chart Section */
+.chart {
+  background-color: #2a2a2a;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: auto;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 200px;
+  padding: 20px 0;
+}
+
+.chart-bar {
+  width: 60px;
+  background-color: #ff69b4;
+  border-radius: 5px 5px 0 0;
+  position: relative;
+  transition: height 0.5s ease-out;
+}
+
+.chart-label {
+  position: absolute;
+  bottom: -40px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: #ccc;
+}
+
+.chart-value {
+  position: absolute;
+  top: -25px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Common Swiper Styles */
+.swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 성능 최적화 */
+.swiper-slide {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* sub */
+/* 특보 컬러별 설정 */
+/* 적설 */
+.-snow .container-header-line {
+  background-color: #FC2293;
+}
+
+.-snow .map-panel .container-header-text {
+  background: #B30A5D;
+}
+
+/* 태풍 */
+.-typoon .container-header-line {
+  background-color: #C91C4C;
+}
+
+.-typoon .map-panel .container-header-text {
+  background: #960F2F;
+}
+
+/* 지진 */
+.-earthquake .container-header-line {
+  background-color: #DF460F;
+}
+
+.-earthquake .map-panel .container-header-text {
+  background: #AF2E00;
+}
+
+/* 한파 */
+.-cold .container-header-line {
+  background-color: #4763FF;
+}
+
+.-cold .map-panel .container-header-text {
+  background: #2E13C1;
+}
+
+/* 호우 */
+.-rain .container-header-line {
+  background-color: #39C2FF;
+}
+
+.-rain .map-panel .container-header-text {
+  background: #0C8BF2;
+}
+
+/* 폭염 */
+.-heat .container-header-line {
+  background-color: #9B5AFF;
+}
+
+.-heat .map-panel .container-header-text {
+  background: #6118D1;
+}
+
+/* 산불 */
+.-fire .container-header-line {
+  background-color: #FFA924;
+}
+
+.-fire .map-panel .container-header-text {
+  background: #FF7600;
+}
+
+/* 미세먼지 */
+.-dust .container-header-line {
+  background-color: #52F0C5;
+}
+
+.-dust .map-panel .container-header-text {
+  background: #0DA679;
+}
+
+.-snow .value-text-number {
+  color: #FF1F8F;
+}
+
+.-heat .value-text-number {
+  color: #9B5AFF;
+}
+
+.-earthquake .value-text-number {
+  color: #FFA151;
+}
+
+.-fire .value-text-number {
+  color: #FFA151;
+  font-size: 70px;
+}
+
+.-typoon .value-text-number {
+  color: #FF1051;
+  font-size: 62px;
+}
+
+.-typoon .value-text-number.-small {
+  font-size: 28px;
+}
+
+.-snow .graph-bar .bar {
+  background: linear-gradient(111deg, #E5CEDA 0%, #92637B 100%);
+}
+
+.-snow .graph-bar.-current .bar {
+  background: linear-gradient(111deg, #FF67B6 0%, #FC2293 100%);
+}
+
+.-snow .graph-bar-label {
+  color: #D3C1CA;
+}
+
+.-cold .graph-bar .bar {
+  background: linear-gradient(46deg, #C4CCEA 0%, #8393CA 100%);
+}
+
+.-cold .graph-bar.-current .bar {
+  background: linear-gradient(46deg, #99A9FF 0%, #627AFF 100%);
+}
+
+.-heat .graph-bar .bar {
+  background: linear-gradient(111deg, #B2AABE 0%, #917DB1 100%);
+}
+
+.-heat .graph-bar.-current .bar {
+  background: linear-gradient(111deg, #C7A3FF 0%, #9B5AFF 100%);
+}
+
+.-fire .graph-bar .bar {
+  background: linear-gradient(111deg, #A15751 0%, #83221A 100%);
+}
+
+.-fire .graph-bar.-current .bar {
+  background: linear-gradient(111deg, #FAAD6B 0%, #B95600 100%);
+}
+
+.-rain .graph-bar .bar {
+  background: linear-gradient(111deg, #B3D1E2 0%, #719BB3 100%);
+}
+
+.-rain .graph-bar.-current .bar {
+  background: linear-gradient(111deg, #82D5FF 0%, #1FB4FF 100%);
+}
+
+
+.container-header {
+  display: flex;
+  flex-direction: column;
+  height: 56px;
+}
+
+.container-header.-sub {
+  height: 54px;
+}
+
+.container-header-line {
+  position: relative;
+  height: 2px;
+  background: #191B2E;
+}
+
+.container-header-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(-270deg,
+      #ffffff00 0%,
+      #ffffff70 40%,
+      #fff 50%,
+      #ffffff70 60%,
+      #ffffff00 100%);
+  background-size: auto auto;
+  background-clip: border-box;
+  background-size: 200% auto;
+  animation: bganimate 2s linear;
+  opacity: 0.4;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.container-header-text {
+  position: relative;
+  display: flex;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: var(--font-weight-light);
+  background: #2F2F38;
+}
+
+.container-header-text>.unit {
+  font-size: 16px;
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+.container-header.-sub .container-header-text {
+  font-size: 26px;
+  background: #22232A;
+}
+
+.container-header-text.-alert {
+  color: var(--color-font-alert);
+}
+
+.container-header-text.-warning {
+  color: var(--color-font-warning);
+}
+
+.alert-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.alert-grid {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+}
+
+.alert-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alert-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  font-size: 26px;
+  background: #22232B;
+}
+
+.alert-text-location {
+  font-size: 28px;
+  color: #fff;
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+}
+
+.alert-count-number {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 142px;
+  background: var(--panel-bg-gray);
+  font-size: 80px;
+  font-weight: var(--font-weight-bold);
+}
+
+.alert-count-text {
+  font-size: 24px;
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  color: #8B8B8B;
+}
+
+.alert-count-number.-alert>span {
+  color: var(--color-font-alert);
+}
+
+.alert-count-number.-warning>span {
+  color: var(--color-font-warning);
+}
+
+.alert-count-number.-good>span {
+  color: var(--color-font-good);
+}
+
+.graph-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-content.-graph {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px 30px;
+}
+
+.graph-top {
+  position: relative;
+  height: 1px;
+}
+
+.graph-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.graph-wrapper .value-text-unit {
+  top: 4px;
+  right: 0;
+}
+
+.graph-data-group,
+.graph-bar-group,
+.graph-label-group {
+  display: flex;
+  padding: 0 30px;
+}
+
+.graph-data-group>div,
+.graph-bar-group>div,
+.graph-label-group>div {
+  flex: 1;
+}
+
+.graph-data-group {
+  margin-bottom: 4px;
+}
+
+.graph-bar-group {
+  flex: 1;
+  height: 100%;
+  max-height: 300px;
+  margin-bottom: 4px;
+  border-bottom: 2px solid rgba(138, 154, 209, 0.3);
+}
+
+.graph-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.graph-bar .bar {
+  position: relative;
+  width: 90px;
+  min-height: 30px;
+  border-radius: 30px 30px 0 0;
+}
+
+.graph-bar.-current .bar .text {
+  opacity: 1;
+}
+
+.graph-bar .bar .text {
+  position: absolute;
+  opacity: .5;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+}
+
+.graph-bar-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.graph-bar-data {
+  font-size: 22px;
+  color: #BBBBBB;
+}
+
+.graph-bar-data.-current,
+.graph-bar-label.-current {
+  color: #fff;
+}
+
+.graph-bar-data:not(.-best) {
+  margin-top: 8px;
+}
+
+.graph-location {
+  font-size: 26px;
+}
+
+.graph-value {
+  font-size: 36px;
+  font-weight: var(--font-weight-bold);
+}
+
+.graph-top-box {
+  padding-bottom: 15px;
+}
+
+/* cold */
+.container-content.-graph.-top .graph-bar-group {
+  border-bottom: 0;
+  border-top: 2px solid rgba(138, 154, 209, 0.3);
+}
+
+.container-content.-graph.-top .value-text-unit {
+  top: 20px;
+}
+
+.container-content.-graph.-top .graph-bar {
+  align-items: flex-start;
+}
+
+.container-content.-graph.-top .graph-bar .bar {
+  border-radius: 0 0 30px 30px;
+}
+
+.container-content.-graph.-top .graph-bar-label {
+  justify-content: flex-start;
+}
+
+.disaster-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  /* 컨테이너 전체 높이 사용 */
+}
+
+.alert-popup {
+  display: none;
+  position: absolute;
+  z-index: 99;
+  top: 94px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+}
+
+.alert-popup.-high {
+  background: rgba(150, 15, 47, 0.9);
+}
+
+.alert-popup.-low {
+  background: rgba(187, 138, 33, 0.9);
+}
+
+.alert-popup.-half {
+  width: 50%;
+  text-align: center;
+}
+
+.alert-popup.-rain {
+  background-color: rgba(0, 168, 255, 0.9);
+}
+
+.alert-popup.-heat {
+  background-color: rgba(96, 24, 209, 0.9);
+}
+
+.alert-popup.-wind {
+  background-color: rgba(3, 155, 21, 0.9);
+}
+
+.alert-popup-title {
+  font-size: 220px;
+  color: #fff;
+  font-weight: var(--font-weight-bold);
+  text-shadow: 0 5px 5px rgba(0, 0, 0, 0.6);
+}
+
+.alert-popup-box {
+  display: flex;
+  flex-direction: column;
+  row-gap: 40px;
+  margin-top: 11vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.alert-popup-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 90px;
+  font-size: 72px;
+  background: #292D46;
+  border-radius: 10px;
+  margin: 50px 0 0 50px;
+  font-weight: var(--font-weight-medium);
+}
+
+.alert-popup-desc {
+  font-size: 68px;
+  text-shadow: 0 3px 3px rgba(0, 0, 0, 0.4);
+}
+
+
+.alert-popup.-half .alert-popup-title {
+  font-size: 100px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.alert-popup.-half .alert-popup-box {
+  margin-top: 10.5vh;
+  row-gap: 62px;
+}
+
+.alert-popup.-half .alert-popup-label {
+  padding: 7px 30px;
+  height: 90px;
+  font-size: 52px;
+  margin: 17vh auto 0;
+}
+
+.alert-popup.-half .alert-popup-desc {
+  font-size: 42px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 20px;
+  line-height: 1;
+  height: 35px;
+  font-size: 20px;
+  color: #FFF;
+  border-radius: 18px;
+  background-color: #4A5066;
+}
+
+.-cold .badge.-primary {
+  background-color: #4763FF;
+}
+
+.-heat .badge.-primary {
+  background-color: #9B5AFF;
+}
+
+.badge.-alert {
+  background-color: var(--color-font-alert);
+}
+
+.badge.-warning {
+  background-color: var(--color-font-warning);
+}
+
+.-cold .compare-wrap,
+.-heat .compare-wrap {
+  height: 206px;
+  background: var(--panel-bg-gray);
+}
+
+.compare-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.-cold .badge-value-wrap,
+.-heat .badge-value-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.text-description {
+  display: inline-flex;
+  position: relative;
+  font-size: 20px;
+  color: #A3A6AF;
+}
+
+.container-content.-compare .text-description {
+  margin-top: 10px;
+}
+
+.badge-value-location {
+  font-size: 36px;
+  font-weight: var(--font-weight-bold);
+}
+
+.badge-value-wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.badge-value {
+  flex: 1;
+  position: relative;
+}
+
+.badge-value .badge {
+  margin-bottom: 8px;
+}
+
+.badge-value::after {
+  content: '';
+  position: absolute;
+  width: 1px;
+  height: 70%;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.badge-value:last-child::after {
+  content: none;
+}
+
+.badge-value-number {
+  font-size: 52px;
+  font-weight: var(--font-weight-bold);
+}
+
+.badge-value-number.-normal {
+  color: #C1C8E1;
+}
+
+.badge-value-number.-warning {
+  color: var(--color-font-warning);
+}
+
+.badge-value-number>.-small {
+  display: inline-block;
+  font-size: 36px;
+  margin-left: 10px;
+  font-weight: var(--font-weight-medium);
+}
+
+/* ticker slider */
+.ticker-wrap {
+  overflow: hidden;
+  position: relative;
+  background: var(--panel-bg-gray);
+}
+
+/* slider height */
+.disaster-list-container .ticker-wrap {
+  height: calc(56px * 3 - 2px);
+}
+
+.ticker-wrap.ticker-list-9 {
+  height: calc(72px * 9 - 4px);
+}
+
+.ticker-wrap.ticker-list-6 {
+  height: calc(70px * 6);
+}
+
+.ticker-wrap.ticker-list-3 {
+  height: 210px;
+}
+
+.ticker-wrap.ticker-list-4,
+.ticker-wrap.ticker-list-4 .disaster-none-text {
+  height: 283px;
+}
+
+.ticker-wrap.ticker-list-dust {
+  height: 288px;
+}
+
+.ticker-list-dust .ticker-item {
+  min-height: 96px;
+}
+
+.ticker-wrap.ticker-list-detail {
+  height: 636px;
+}
+
+.ticker-list {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s ease;
+  width: 100%;
+  background: #18171D;
+}
+
+.ticker-list.-center .value {
+  text-align: center;
+}
+
+.ticker-list.-left .value {
+  text-align: left;
+}
+
+.ticker-list .value .value-number {
+  margin-left: 15px;
+}
+
+.ticker-list.-left .ticker-item {
+  padding: 0 30px;
+}
+
+
+.ticker-item {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  background: var(--panel-bg-gray);
+  border-bottom: 2px solid #18171D;
+}
+
+.ticker-item .value {
+  width: 100%;
+  padding: 5px 10px 5px;
+  font-size: 26px;
+}
+
+.ticker-item .badge {
+  width: 75px;
+  height: 30px;
+  line-height: 1;
+  padding: 0 5px;
+  font-size: 18px;
+}
+
+.container-detail-content {
+  height: calc(100% - 56px);
+  padding: 30px 30px 40px;
+  color: #fff;
+  font-size: 26px;
+}
+
+.-none .container-detail-content {
+  padding: 35px 30px;
+}
+
+.container-detail-content.-list {
+  background: #000000;
+}
+
+.container-detail-content.-content {
+  background: var(--panel-bg-gray);
+}
+
+.container-detail-content .text-description {
+  display: block;
+  margin-top: 10px;
+  font-size: 18px;
+  color: #949494;
+  text-align: right;
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 30px;
+}
+
+.detail-list li {
+  word-break: keep-all;
+}
+
+.detail-text.-good {
+  color: var(--color-font-good);
+}
+
+.detail-text.-warning {
+  color: var(--color-font-warning);
+}
+
+.detail-text.-alert {
+  color: var(--color-font-alert);
+}
+
+.ticker-list-detail .detail-list {
+  font-size: 22px;
+  row-gap: 12px;
+}
+
+.ticker-list-detail .ticker-item {
+  padding: 22px 18px;
+  min-height: 212px;
+}
+
+.-earthquake .alert-grid.-single .alert-count-number {
+  min-height: 222px;
+}
+
+.-earthquake .container-content.-list-st {
+  margin-top: 5px;
+}
+
+.detail-swiper.-row2 {
+  height: 70px;
+}
+
+.-typoon .alert-grid.-single .alert-count-number {
+  min-height: 170px;
+}
+
+.-typoon .container-detail-content.-list {
+  padding: 22px 18px;
+}
+
+.-typoon .detail-list {
+  row-gap: 10px;
+  font-size: 22px;
+}
+
+.chart-content {
+  position: relative;
+  height: 300px;
+}
+
+.chart-label,
+.chart-text,
+.chart-unit {
+  position: absolute;
+  font-size: 18px;
+  color: #fff;
+}
+
+.chart-label.-y,
+.chart-label.-y1 {
+  display: flex;
+  flex-wrap: wrap;
+  width: 20px;
+  word-break: break-all;
+}
+
+.chart-label.-y {
+  top: 100px;
+  left: -60px;
+  color: #8349ff;
+}
+
+.chart-label.-y1 {
+  top: 100px;
+  right: -31px;
+  color: #ff4cd2;
+}
+
+.chart-unit.-y {
+  bottom: 29px;
+  left: -25px;
+  color: #8349ff;
+}
+
+.chart-unit.-y1 {
+  bottom: 29px;
+  right: -30px;
+  color: #ff4cd2;
+}
+
+.chart-text {
+  width: 50px;
+  text-align: right;
+  left: -15px;
+  font-size: 16px;
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.grid-box-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  flex: 1;
+}
+
+.grid-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 25px;
+  width: calc(100% / 2 - 1px);
+  background: var(--panel-bg-light-gray);
+}
+
+.grid-box .disaster-top {}
+
+.grid-box .disaster-bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 142px;
+}
+
+.grid-box .detail-swiper.-min {
+  width: 300px;
+}
+
+.grid-box .detail-swiper.-min .disaster-value {
+  display: flex;
+  width: 100%;
+  height: 90px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  text-align: center;
+  word-break: break-all;
+}
+
+.grid-box .detail-swiper.-min .disaster-value>span {
+  font-weight: var(--font-weight-light);
+}
+
+.grid-box .disaster-top .disaster-name {
+  font-size: 26px;
+}
+
+.grid-box .disaster-value {
+  font-size: 36px;
+  font-weight: var(--font-weight-bold);
+}
+
+.grid-box .unit {
+  display: block;
+  text-align: center;
+  font-size: 18px;
+  font-weight: var(--font-weight-light);
+  color: #999;
+}
+
+.grid-box .disaster-desc {
+  font-size: 24px;
+  color: #9D878D;
+  margin-top: auto;
+}
+
+.grid-box .disaster-top .disaster-icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* 호우 */
+.grid-box.-rain .disaster-icon {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  background: url(../assets/images/ico-rain.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 강풍 */
+.grid-box.-wind .disaster-icon {
+  display: inline-block;
+  width: 26px;
+  height: 23px;
+  background: url(../assets/images/ico-wind.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 풍랑 */
+.grid-box.-storm .disaster-icon {
+  display: inline-block;
+  width: 26px;
+  height: 24px;
+  background: url(../assets/images/ico-storm.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+/* 폭풍해일 */
+.grid-box.-tsunami .disaster-icon {
+  display: inline-block;
+  width: 26px;
+  height: 22px;
+  background: url(../assets/images/ico-tsunami.svg) no-repeat 50% 50%;
+  background-size: 100% auto;
+}
+
+.grid-box.-none .disaster-bottom,
+.disaster-list-container.-none .ticker-list,
+.graph-container.-none .graph-wrapper,
+.graph-container.-none .graph-top-box,
+.current-container.-none .compare-wrap,
+.current-container.-none .chart-content,
+.detail-container.-none .detail-swiper,
+.main.-snow .current-container.-none .value-text-number,
+.main.-snow .current-container.-none .value-text-location,
+.alert-box.-none .alert-count-number,
+.list-container.-none .ticker-list-dust,
+.in-panel.-none .ticker-wrap,
+.video-container.-none .video-swiper {
+  display: none;
+}
+
+.disaster-none-text {
+  display: none;
+}
+
+.-none .disaster-none-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5A6167;
+}
+
+.current-container.-none .disaster-none-text {
+  height: 112px;
+  font-size: 36px;
+}
+
+.grid-box.-none .disaster-none-text {
+  height: 142px;
+  font-size: 36px;
+}
+
+.graph-container.-none .disaster-none-text {
+  height: 100%;
+  font-size: 36px;
+}
+
+.current-container.-none .disaster-none-text {
+  height: 125px;
+}
+
+.main.-typoon .current-container.-none .disaster-none-text {
+  height: 300px;
+  font-size: 36px;
+}
+
+.main.-fire .ticker-list-6 .disaster-none-text {
+  font-size: 36px;
+}
+
+.video-container.-none .disaster-none-text {
+  font-size: 36px;
+  height: 300px;
+}
+
+.main.-rain .right-panel .disaster-list-container.-none .disaster-none-text,
+.main.-rain .right-panel .video-container.-none .disaster-none-text {
+  background: var(--panel-bg-light-gray);
+  font-size: 36px;
+}
+
+.main.-rain .right-panel .video-container.-none .cctv-container {
+  height: 100%;
+}
+
+.alert-box.-none .disaster-none-text,
+.main.-dust .list-container.-none .disaster-none-text {
+  font-size: 36px;
+  background: var(--panel-bg-gray);
+}
+
+.main.-typoon .alert-box.-none .disaster-none-text {
+  min-height: 0;
+  height: 100%;
+}
+
+.in-panel.-none .disaster-none-text {
+  font-size: 36px;
+  min-height: 210px;
+  background: var(--panel-bg-gray);
+}
+
+.alert-box.-none .disaster-none-text {
+  min-height: 240px;
+}
+
+.main.-dust .alert-box.-none .disaster-none-text {
+  height: 100%;
+}
+
+.main.-dust .list-container.-none .disaster-none-text {
+  height: 288px;
+}
+
+.disaster-list-container.-none .disaster-none-text {
+  font-size: 26px;
+  height: -webkit-fill-available;
+}
+
+/* dust */
+.location-list-panel {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.location-list-panel .in-panel {
+  width: calc(100% / 2 - 4px);
+}
+
+.ticker-wrap.ticker-list-dust .value-box {
+  display: flex;
+  justify-content: space-between;
+  column-gap: 10px;
+  width: 100%;
+  padding: 10px 20px;
+}
+
+.ticker-wrap.ticker-list-dust .value-box .value-text-location {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  min-width: 150px;
+  margin: 0;
+}
+
+.ticker-wrap.ticker-list-dust .value-box .value-text-detail {
+  display: flex;
+  column-gap: 10px;
+  align-items: flex-start;
+}
+
+.ticker-wrap.ticker-list-dust .value-box .value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  min-width: 72px;
+  padding: 0;
+  font-size: 40px;
+}
+
+.ticker-wrap.ticker-list-dust .dust-state {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  min-height: 12px;
+  margin-top: 8px;
+  border-radius: 6px;
+}
+
+.ticker-list-dust .value-box.-very-bad .dust-state {
+  background: var(--color-dust-very-bad);
+}
+
+.ticker-list-dust .value-box.-very-bad .value,
+.alert-count-number .value-text-number.-very-bad {
+  color: var(--color-dust-very-bad);
+}
+
+.ticker-list-dust .value-box.-bad .dust-state {
+  background: var(--color-dust-bad);
+}
+
+.ticker-list-dust .value-box.-bad .value,
+.alert-count-number .value-text-number.-bad {
+  color: var(--color-dust-bad);
+}
+
+.ticker-list-dust .value-box.-average .dust-state {
+  background: var(--color-dust-average);
+}
+
+.ticker-list-dust .value-box.-average .value,
+.alert-count-number .value-text-number.-average {
+  color: var(--color-dust-average);
+}
+
+.ticker-list-dust .value-box.-good .dust-state {
+  background: var(--color-dust-good);
+}
+
+.ticker-list-dust .value-box.-good .value,
+.alert-count-number .value-text-number.-good {
+  color: var(--color-dust-good);
+}
+
+.-dust .alert-count-number {
+  min-height: 240px;
+}
+
+.container-fix-list {
+  margin-top: 2px;
+}
+
+.fix-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.fix-list.-left>li {
+  justify-content: flex-start;
+  height: 70px;
+  padding: 0 30px
+}
+
+.fix-list>li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  column-gap: 2px;
+  background: var(--panel-bg-gray);
+}
+
+.fix-list.-cols2>li {
+  width: calc(100% / 2);
+  height: 100%;
+}
+
+.fix-list.-cols2>li:nth-child(1)::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  top: 0;
+  right: 0;
+  background: #18181d;
+}
+
+.fix-list .value {
+  font-size: 26px;
+  font-weight: var(--font-weight-medium);
+}
+
+.fix-list li.-current .value,
+.fix-list li.-current .value-first {
+  color: #6A81FF;
+}
+
+.-heat .fix-list li.-current .value,
+.-heat .fix-list li.-current .value-first {
+  color: #BD92FF;
+}
+
+.fix-list .value-first {
+  position: relative;
+  padding-right: 20px;
+  margin-right: 20px;
+  font-size: 26px;
+}
+
+.fix-list .value-first:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  width: 1px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+}
+
+.compare-swiper .compare-wrap {
+  position: relative;
+}
+
+.compare-swiper .badge-value {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  justify-content: center;
+}
+
+.compare-swiper .compare-wrap .value-text-unit {
+  right: 20px;
+  top: 30px;
+}
+
+.compare-wrap .value-text-unit {
+  position: absolute;
+  right: 0;
+  top: -50px;
+}
+
+.compare-wrap .value-text-unit.-left {
+  right: initial;
+  left: 0;
+}
+
+.compare-swiper-inner {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.compare-title {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  font-size: 26px;
+  background: #22232B;
+}
+
+.compare-swiper .compare-title .compare-title-location {
+  font-size: 26px;
+  color: #fff;
+}
+
+.compare-swiper .badge-value-number {
+  margin-top: 30px;
+}
+
+.-rain .graph-wrapper .value-text-unit {
+  top: -17px;
+}
+
+.-rain .graph-wrapper {
+  margin-top: 15px;
+}
+
+/* 241128 */
+.mapboxgl-ctrl-bottom-left {
+  display: none;
+}
+
+/* 241210 */
+.badge-value-number.-attention {
+  color: var(--color-fire-attention);
+}
+
+.badge-value-number.-caution {
+  color: var(--color-fire-caution);
+}
+
+.badge-value-number.-danger {
+  color: var(--color-fire-danger);
+}
+
+/* 241215 min-height */
+.compare-swiper {
+  min-height: 260px;
+}
+
+.container-content.-graph {
+  min-height: 280px;
+}
+
+.main.-rain .container-content.-graph {
+  min-height: 260px;
+}
+
+.container-content.-compare {
+  min-height: 170px;
+}
+
+/* 241215 snow list detail */
+.main.-snow .disaster-list-container .value {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 15px 5px;
+}
+
+.main.-snow .disaster-list-container .ticker-list .value .value-number {
+  margin-left: 0;
+}
+
+.main.-snow .disaster-list-container .value-number-group {
+  display: flex;
+  column-gap: 8px;
+  text-align: right;
+}
+
+.main.-snow .disaster-list-container .value-location {
+  text-align: left;
+}
+
+.main.-snow .disaster-list-container .value-location>em {
+  font-style: normal;
+}
+
+.main.-snow .disaster-list-container .value-number.-secondary {
+  color: #727079;
+  font-style: italic;
+}
+
+.main.-dust .fix-list {
+  width: 100%;
+  height: 100%;
+  flex-wrap: nowrap;
+  column-gap: 2px;
+  flex-direction: row;
+}
+
+.btn-map-home {
+  position: absolute;
+  z-index: 10;
+  bottom: 10px;
+  font-size: 0;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  background: url(../assets/images/ico-home-box.png) no-repeat 50% 50%;
+}
+
+/* add badge fire 241230 */
+.badge.-attention {
+  background: var(--color-fire-attention);
+}
+
+.badge.-caution {
+  background: var(--color-fire-caution);
+}
+
+.badge.-warning {
+  background: var(--color-fire-warning);
+}
+
+.badge.-danger {
+  background: var(--color-fire-danger);
+}
+
+/* main dev 추가 */
+.main {
+  display: none;
+}
+
+.main.active {
+  display: flex;
+}
+
+.news-container {
+  display: none;
+}
+
+.news-container.active {
+  display: flex;
+}
+
+/* 250112 추가 */
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size:13px;
+  padding: 2px 6px;
+  height: 20px;
+  line-height: 19px;
+  border-radius: 5px;
+  border: 1px solid #5175A7;
+  color: #5175A7;
+  font-weight: var(--font-weight-medium);
+}
+.logo-badge.-primary {
+  background: #4965DD;
+  border-color: transparent;
+  color: #fff;
+  font-weight: var(--font-weight-light);
+}

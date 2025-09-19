@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBS 재난현황판 - 반응형 스케일링 방식 비교</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .comparison-grid {
+            display: block;
+            margin-bottom: 40px;
+        }
+
+        .method-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+				.method-card ul,
+				.method-card li {
+					list-style: none;
+				}
+
+				.method-card ul {
+					margin-bottom: 20px;
+				}
+
+        .method-card.recommended {
+            border-color: #000;
+            border-width: 2px;
+        }
+
+        .method-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .method-title::after {
+            content: " (추천)";
+            font-size: 14px;
+            color: #666;
+        }
+
+        .method-card:not(.recommended) .method-title::after {
+            content: "";
+        }
+
+        .method-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .specs {
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .specs h4 {
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #777;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: normal;
+        }
+
+        .spec-value {
+            font-weight: bold;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .pros, .cons {
+            border: 1px solid #eee;
+            padding: 15px;
+        }
+
+        .pros h5, .cons h5 {
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .pros ul, .cons ul {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .pros li::before {
+            content: "- ";
+            font-weight: bold;
+        }
+
+        .cons li::before {
+            content: "- ";
+            font-weight: bold;
+        }
+
+        .demo-button {
+            display: block;
+            width: 100%;
+            background: #000;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border: none;
+        }
+
+        .demo-button:hover {
+            background: #333;
+        }
+
+        .summary {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .summary h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .summary-item {
+            border: 1px solid #eee;
+            padding: 15px;
+        }
+
+        .summary-item h4 {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .summary-item p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .screen-size-info {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .screen-size-info h4 {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .screen-size-info p {
+            font-size: 14px;
+        }
+
+        .footer {
+            border-top: 1px solid #ccc;
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .method-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>KBS 재난현황판 - 반응형 스케일링 방식 비교</h1>
+            <p>1920px 이상 해상도에서 스케일링되는 3가지 방식 비교</p>
+        </div>
+
+        <div class="content">
+
+            <div class="comparison-grid">
+                <!-- JavaScript 스케일링 방식들 -->
+                <div class="method-card">
+                    <div class="method-title">
+                        JavaScript 스케일링 방식 (ZOOM vs Transform)
+                    </div>
+                    <div class="method-description">
+                        두 방식 모두 JavaScript로 동적 스케일링을 제어하며 1920px 기준으로 가로 비율에 따라 확대됩니다.
+                    </div>
+
+                    <h4>공통점</h4>
+                    <ul>
+                        <li>1920px 이상에서만 확대 (이하에서는 원본 크기 유지)</li>
+                        <li>가로 화면 폭 기준으로 비례 확대</li>
+                        <li>rem이나 px 고정사이즈의 한벌로 작업 후 스크립트로 구현 가능</li>
+                        <li>모든 요소가 동일한 비율로 확대</li>
+                    </ul>
+
+                    <h4>차이점</h4>
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h5>ZOOM 방식</h5>
+                            <ul>
+                                <li>구현 간단: JavaScript 1줄</li>
+                                <li>zoom 자체가 비표준 속성으로 Firefox를 미지원<br>언젠가 다른 브라우저도 비표준 속성 지원이 끊길 수 있음</li>
+                                <li>좌표계 혼란 가능성 
+																	<br>zoom 으로 인해 window 좌표계와 document 좌표계 인식이 다르게 될 가능성이 있어서 마우스나 모달 위치 오류가 생길 수 있음</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h5>Transform 방식</h5>
+                            <ul>
+                                <li>JavaScript 조금 더 복잡함</li>
+                                <li>transform은 표준 css속성으로 브라우저 모두 지원</li>
+                                <li>좌표계 문제 없음</li>
+                                <li>16:9비율 고정으로 제공되고 다른 해상도일때 height 스크롤 지원되지 않음</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <a href="01_main_기본특보판_rem_zoom.html" class="demo-button" target="_blank" style="flex: 1;">
+                            ZOOM 데모
+                        </a>
+                        <a href="01_main_기본특보판_transform.html" class="demo-button" target="_blank" style="flex: 1;">
+                            Transform 데모
+                        </a>
+                    </div>
+                </div>
+
+                <!-- VW 방식 -->
+                <div class="method-card">
+                    <div class="method-title">
+                        VW 방식 (CSS 반응형)
+                    </div>
+                    <div class="method-description">
+                        CSS의 VW 단위를 사용하여 화면 크기에 완전히 맞춰지는 반응형 레이아웃입니다.
+												<br>(샘플 페이지는 전체 vw단위 변경작업 불가해서 일부만 변경한 상태입니다.)
+											</div>
+
+                    <h4>특징</h4>
+                    <ul>
+                        <li>화면 비율에 따라 레이아웃 비율도 변경되고 모든 수치 가로 기준 %화됨</li>
+                        <li>1920px에서 원본과 동일, 이상/이하에서 스케일링</li>
+                        <li>개별 CSS 속성을 VW로 변환 필요</li>
+                    </ul>
+
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h5>장점</h5>
+                            <ul>
+                                <li>브라우저 호환성 좋음</li>
+                                <li>표준 속성</li>
+                                <li>화면 공간 최대 활용</li>
+                                <li>JavaScript 불필요</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h5>단점</h5>
+                            <ul>
+                                <li>고정 비율 유지 안됨</li>
+                                <li>1px 단위 조절 불가, 부분적 변환으로 비율 어색함</li>
+                                <li>복잡한 CSS 변환 및 계산 작업필요</li>
+                                <li>계산 오차 누적 가능</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a href="01_main_기본특보판_vw.html" class="demo-button" target="_blank">
+                        VW 방식 데모 보기
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

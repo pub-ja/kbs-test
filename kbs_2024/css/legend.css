@@ -1,0 +1,558 @@
+/***** common *****/
+
+.map-legend {
+  position: absolute;
+  z-index: 999;
+  padding: 10px 10px;
+  background-color: rgba(21, 23, 35, .7);
+}
+
+/***** legend *****/
+.map-legend.-snow,
+.map-legend.-cold,
+.map-legend.-heat,
+.map-legend.-rain {
+  width: 90px;
+  left: 10px;
+  bottom: 10px;
+  padding: 10px 10px 0;
+}
+
+/* bar graph */
+.map-legend-list {
+  position: relative;
+  width: 35px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #c5c5c5;
+}
+
+.map-legend-list>li {
+  position: relative;
+  display: block;
+  height: 18px;
+}
+
+.map-legend-list .scale-value {
+  position: absolute;
+  width: 35px;
+  right: -38px;
+  margin: 0;
+  padding: 10px 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #c5c5c5;
+}
+
+.map-legend-list .scale-value:before {
+  content: ' ';
+  position: absolute;
+  left: -2px;
+  top: 17px;
+  width: 6px;
+  height: 1px;
+  background: #c5c5c5;
+}
+
+.map-legend-list>.-last {
+  height: 0;
+}
+
+.map-legend-list>.-last .scale-value {
+  top: -20px;
+}
+
+.map-legend-list>li:last-child .scale-value:before {
+  top: 18px;
+}
+
+.map-legend-list>li.-last .scale-value:before {
+  top: 19px;
+}
+
+/* white color */
+.map-legend-list.light {
+  border-color: #fff;
+}
+
+.map-legend-list.light .scale-value {
+  color: #fff;
+}
+
+.map-legend-list.light .scale-value:before {
+  background: #fff;
+}
+
+.map-legend-list.width_fix {
+  width: 36px;
+}
+
+/* dark color */
+.map-legend-list.dark {
+  border-color: #0d0d0d;
+}
+
+.map-legend-list.dark .scale-value {
+  color: #0d0d0d;
+}
+
+.map-legend-list.dark .scale-value:before {
+  background: #0d0d0d;
+}
+
+/* shorts */
+.map-legend-list.short>li {
+  height: 14px;
+}
+
+.map-legend-list.short .scale-value {
+  padding: 6px 0 0 6px;
+  font-size: 10px;
+}
+
+.map-legend-list.short .scale-value:before {
+  top: 13px;
+  width: 4px;
+}
+
+.map-legend-list.short>li.-last {
+  height: 0;
+}
+
+.map-legend-list.short>li.-last .scale-value {
+  padding: 12px 0 0 6px;
+}
+
+.map-legend-list.short>li.-last .scale-value:before {
+  top: 20px;
+}
+
+.map-legend-list.short>li:last-child .scale-value:before {
+  top: 14px;
+}
+
+/* icon table */
+.map-legend.-earthquake {
+  width: 180px;
+  top: 120px;
+  left: 20px;
+}
+
+.map-legend.-earthquake .legend_icontable .icon_wrap {
+  min-width: 68px;
+  width: 68px;
+}
+
+.map-legend.-fire {
+  width: 160px;
+  padding: 20px;
+  bottom: 10px;
+  left: 10px;
+}
+
+.map-legend.-fire .legend_icontable .icon_wrap {
+  min-width: 36px;
+  width: 36px;
+}
+
+.map-legend.-fire .legend-list,
+.map-legend.-typoon .legend-list {
+  row-gap: 15px;
+}
+
+.map-legend.-typoon {
+  width: 240px;
+  padding: 20px;
+  bottom: 10px;
+  left: 10px;
+}
+
+.map-legend.-typoon .legend_icontable .icon_wrap {
+  min-width: 36px;
+  width: 36px;
+}
+
+.legend_icontable.-top {
+  margin-bottom: 20px;
+}
+
+.legend_icontable .legend_title {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.legend_icontable .legend_title.margin_bt0 {
+  margin-bottom: 0;
+}
+
+.legend_icontable table {
+  font-size: 20px;
+}
+
+.legend_icontable table td {
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.legend_icontable table td>span {
+  display: inline-flex;
+  margin-top: 4px;
+  min-height: 35px;
+  align-items: center;
+}
+
+.map-legend .legend-list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+}
+
+.map-legend .legend-list li {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.legend-text {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.legend_icontable.seismogram .embed_wrap {
+  max-width: 170px;
+}
+
+.map-legend.-earthquake .legend_icontable .icon_eq {
+  display: inline-flex;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.map-legend.-earthquake .legend_icontable table td>span {
+  margin: 0;
+}
+
+.icon_eq.eq5 {
+  width: 42px;
+  height: 42px;
+  background: #d82020;
+}
+
+.icon_eq.eq4 {
+  width: 34px;
+  height: 34px;
+  background: #ec5d1f;
+}
+
+.icon_eq.eq3 {
+  width: 26px;
+  height: 26px;
+  background: #eba51e;
+}
+
+.icon_eq.eq2 {
+  width: 20px;
+  height: 20px;
+  background: #78c71b;
+}
+
+.icon_eq.eq1 {
+  width: 14px;
+  height: 14px;
+  background: #25d2f7;
+}
+
+.icon_earthquake {
+  width: 65px;
+  height: 65px;
+  background: url(../assets/images/legend/EART_latesteq.svg);
+}
+
+.legend_icontable .icon_wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.map-legend.-earthquake .legend_icontable td {
+  font-weight: 400;
+}
+
+/* icon table : seismogram */
+.legend_icontable.seismogram .td_icon {
+  width: 38px;
+  height: 36px;
+}
+
+.legend_icontable.seismogram table td>span {
+  margin-top: 1px;
+}
+
+.legend_icontable.seismogram table td>span {
+  min-height: 32px;
+}
+
+.legend_icontable .icon_wrap .icon.icon_location {
+  max-width: 15px;
+}
+
+.legend_icontable.seismogram .tbl_col2 .td_icon {
+  width: 38px;
+  height: 28px;
+}
+
+.legend_icontable.seismogram .tbl_col2 td>span {
+  min-height: 28px;
+}
+
+.tbl_col2 tr>td:nth-child(2n) {
+  width: 25%;
+}
+
+.box_color {
+  width: 22px;
+  height: 16px;
+  font-size: 0;
+}
+
+.box_color.no1 {
+  background: #fefefe;
+}
+
+.box_color.no2 {
+  background: #a0e6fe;
+}
+
+.box_color.no3 {
+  background: #92d04f;
+}
+
+.box_color.no4 {
+  background: #fefe03;
+}
+
+.box_color.no5 {
+  background: #ffc100;
+}
+
+.box_color.no6 {
+  background: #fe0000;
+}
+
+.box_color.no7 {
+  background: #a22675;
+}
+
+.box_color.no8 {
+  background: #622522;
+}
+
+.box_color.no9 {
+  background: #4c2601;
+}
+
+.box_color.no10 {
+  background: #000;
+}
+
+/* icon table : typoon */
+.legend_icontable.typhoon table td {
+  line-height: 1;
+  font-weight: 300;
+}
+
+.legend_icontable.typhoon .td_icon {
+  width: 36px;
+  height: 40px;
+}
+
+.legend_icontable .icon_wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+
+.legend_icontable .icon_wrap .icon {
+  display: inline-flex;
+  max-width: 18px;
+}
+
+.borderline {
+  display: inline-block;
+  font-size: 0;
+  height: 3px;
+  width: 21px;
+}
+
+.borderline.dark {
+  background: #353578;
+}
+
+.borderline.skyblue {
+  background: #0090ff;
+}
+
+.borderline.dashred {
+  background-image: linear-gradient(to left, #16182500 33%, #b00000 0%);
+  background-position: bottom;
+  background-repeat: repeat-x;
+  background-size: 8px 5px;
+}
+
+.circleicon {
+  position: relative;
+  font-size: 0;
+  height: 17px;
+  width: 17px;
+  min-width: 17px;
+  border-radius: 50%;
+}
+
+.circleicon.yellow {
+  background-color: #ffff00;
+}
+
+.circleicon.yellowline {
+  background-color: #fdef0f8c;
+}
+
+.circleicon.yellowline::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  top: -2px;
+  left: -2px;
+  border-radius: 50%;
+  outline: 2px dotted #fdef0f;
+}
+
+.circleicon.orangeline {
+  width: 20px;
+  height: 20px;
+  background-color: #fe900099;
+  border: 2px solid #fe7200;
+}
+
+.circleicon.red {
+  background-color: #dc1111;
+}
+
+.circleicon.purple {
+  background: #8600adb3;
+  width: 20px;
+  height: 20px;
+}
+
+.circleicon.skyblue {
+  background: #00a9e6;
+}
+
+.icon_typhoon {
+  width: 18px;
+  -webkit-transform: rotate(50deg);
+  transform: rotate(50deg);
+}
+
+.icon_typhoon.strong,
+.icon_typhoon.mild {
+  width: 16px;
+}
+
+/* flood */
+.legend_icontable.flood .td_icon {
+  width: 36px;
+  height: 40px;
+}
+
+.flood .borderline {
+  width: 18px;
+}
+
+/* particulates */
+.map-legend.-dust {
+  width: 120px;
+  padding: 20px 15px;
+  left: 10px;
+  bottom: 20px;
+}
+
+.map-legend.-dust .legend-list {
+  row-gap: 15px;
+}
+
+.map-legend.-dust .legend-list li {
+  column-gap: 15px;
+}
+
+.map-legend.-dust .circleicon {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+}
+
+.map-legend.-dust .legend-text {
+  font-size: 15px;
+}
+
+.map-legend.-dust .circleicon.red {
+  background-color: #e2173e;
+}
+
+.map-legend.-dust .circleicon.orange {
+  background-color: #ff9000;
+}
+
+.map-legend.-dust .circleicon.green {
+  background-color: #00f88c;
+}
+
+.map-legend.-dust .circleicon.skyblue {
+  background-color: #00e1fc;
+}
+
+.redline {
+  background-color: #e1163d;
+}
+
+.yellowline {
+  background-color: #fbf023;
+}
+
+.orangeline2 {
+  background-color: #ff7f27;
+}
+
+/* sizing */
+.legend_icontable.icon_sizing .embed_wrap {
+  width: 60%;
+  max-width: 100%;
+}
+
+.legend_icontable.icon_sizing table {
+  width: 100%;
+}
+
+.legend_icontable.icon_sizing .td_icon {
+  width: 30%;
+}
+
+.legend_icontable.icon_sizing .td_icon+td {
+  width: 70%;
+  padding: 2% 2%;
+}
+
+.legend_icontable.icon_sizing img {
+  width: 100%;
+  height: auto;
+}
+
+.map-legend.-snow {
+  left: 10px;
+  bottom: 10px;
+}

@@ -1,0 +1,463 @@
+.weather-city-text,
+.weather-value,
+.weather-city-state,
+.weather-air-number,
+.weather-air-status,
+.detail-swiper .value,
+.detail-swiper .badge-value-number,
+.detail-swiper .disaster-value,
+.weather-air-value .disaster-none-text {
+  opacity: 0;
+  transform: translateY(20px);
+  animation-fill-mode: both;
+  animation-delay: 0.3s;
+}
+
+.swiper-slide-active .weather-city-text,
+.swiper-slide-active .weather-value,
+.swiper-slide-active .weather-air-number,
+.swiper-slide-active .weather-air-number,
+.detail-swiper .swiper-slide-active .value,
+.detail-swiper .swiper-slide-active .badge-value-number,
+.detail-swiper .swiper-slide-active .disaster-value {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.weather-air-value .disaster-none-text,
+.swiper-slide-active .weather-city-state,
+.swiper-slide-active .weather-air-status {
+  animation: fadeInUp 0.4s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.weather-swiper {
+  width: 100%;
+}
+
+.weather-swiper .swiper-slide {
+  width: 100%;
+  height: 100%;
+}
+
+.video-swiper {
+  margin: 0;
+  overflow: hidden;
+}
+
+.disaster-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.disaster-content {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.5s ease;
+}
+
+.swiper-slide-active .disaster-content {
+  width: 100%;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 순차 딜레이 적용 */
+.swiper-slide-active .disaster-content:nth-child(1) {
+  transition-delay: 0.2s;
+}
+
+.swiper-slide-active .disaster-content:nth-child(2) {
+  transition-delay: 0.4s;
+}
+
+.swiper-slide-active .disaster-content:nth-child(3) {
+  transition-delay: 0.5s;
+}
+
+.swiper-slide-active .disaster-content:nth-child(4) {
+  transition-delay: 0.6s;
+}
+
+.swiper-slide-active .disaster-content:nth-child(5) {
+  transition-delay: 0.7s;
+}
+
+/* bar */
+.graph-bar-group {
+  align-items: flex-end;
+}
+
+.graph-bar {
+  overflow: hidden;
+  height: 30px;
+  transform-origin: bottom;
+  animation: redraw 145s infinite 3s;
+}
+
+.graph-wrapper .graph-bar:nth-child(1) {
+  animation-delay: 3.2s;
+}
+
+.graph-wrapper .graph-bar:nth-child(2) {
+  animation-delay: 3.4s;
+}
+
+.graph-wrapper .graph-bar:nth-child(3) {
+  animation-delay: 3.6s;
+}
+
+.-cold .graph-bar-group {
+  align-items: flex-start;
+}
+
+
+/* flash */
+.text-animate.-flash {
+  animation: flashtext 2.5s ease-in-out infinite;
+}
+
+.text-animate.-flash.-s10 {
+  animation: flashtext 2.5s ease-in-out 4;
+  /* 2.5s * 4 * = 10초 동안만 실행 */
+  animation-fill-mode: forwards;
+}
+
+.text-animate.-flash.-s20 {
+  animation: flashtext 2.5s ease-in-out 8;
+  /* 2.5s * 4 * 2 = 20초 동안만 실행 */
+  animation-fill-mode: forwards;
+}
+
+.alert-popup.occur {
+  display: block;
+  animation: occur 2s ease-in-out infinite alternate;
+}
+
+/* 241128 loading */
+.loading-container {
+  display: none;
+  position: absolute;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* display: flex; */
+  align-items: center;
+  justify-content: center;
+  background: #191b2e;
+}
+
+.loading-container.-active {
+  display: flex;
+}
+
+.loading-pulse {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.loading-pulse-base {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background-color: #e6effe;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.3;
+  animation: centerPulse 1.5s ease-in-out infinite;
+}
+
+.loading-pulse-circle {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e6effe;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.pulse-1 {
+  animation-delay: 0s;
+}
+
+.pulse-2 {
+  animation-delay: 0.3s;
+}
+
+.pulse-3 {
+  animation-delay: 0.6s;
+}
+
+.loading-dot-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loading-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #e6effe;
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: sequentialFade 1.5s infinite;
+}
+
+.loading-dot.dot-1 {
+  animation-delay: 0s;
+  background-color: #25538f;
+}
+
+.loading-dot.dot-2 {
+  animation-delay: 0.15s;
+  background-color: #434b46;
+}
+
+.loading-dot.dot-3 {
+  animation-delay: 0.3s;
+  background-color: #ecd14b;
+}
+
+.loading-dot.dot-4 {
+  animation-delay: 0.45s;
+  background-color: #da594b;
+}
+
+
+@keyframes sequentialFade {
+
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+
+  15%,
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(3.5);
+    opacity: 0;
+  }
+}
+
+@keyframes centerPulse {
+
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+
+/* animate */
+
+@keyframes animate-height {
+  0% {
+    height: 0;
+  }
+
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes bganimate {
+  0% {
+    background-position: 120% 50%
+  }
+
+  100% {
+    background-position: -20% 50%
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulsetext {
+  0% {
+    -webkit-transform: scaleX(1);
+    transform: scaleX(1)
+  }
+
+  50% {
+    -webkit-transform: scale3d(1.05, 1.05, 1.05);
+    transform: scale3d(1.05, 1.05, 1.05)
+  }
+
+  to {
+    -webkit-transform: scaleX(1);
+    transform: scaleX(1)
+  }
+}
+
+@keyframes flashtext {
+
+  0%,
+  50%,
+  to {
+    opacity: 1
+  }
+
+  25%,
+  75% {
+    opacity: 0
+  }
+}
+
+@keyframes occur {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 
+(원하는 시간 / 전체 시간) × 100 = 키프레임에서 사용할 퍼센트
+활용해서 아래 애니메이트 추가해서 사용함
+1초: (1/145) × 100 = 0.69%
+2초: (2/145) × 100 = 1.38%
+2.4초: (2.4/145) × 100 = 1.66%
+3초(기본): (3/145) × 100 = 2.07% 
+*/
+
+/* 3초 */
+@keyframes redraw {
+
+  0%,
+  99.5%,
+  100% {
+    height: 30px;
+  }
+
+  2% {
+    /* 약 3초(145초의 2%) 동안 그려지도록 */
+    height: 100%;
+  }
+
+  98% {
+    height: 100%;
+  }
+}
+
+/* 1초 */
+@keyframes redraw-1s {
+
+  0%,
+  99.5%,
+  100% {
+    height: 30px;
+  }
+
+  0.69% {
+    height: 100%;
+  }
+
+  98% {
+    height: 100%;
+  }
+}
+
+/* 2초 */
+@keyframes redraw-2s {
+
+  0%,
+  99.5%,
+  100% {
+    height: 30px;
+  }
+
+  1.38% {
+    height: 100%;
+  }
+
+  98% {
+    height: 100%;
+  }
+}
+
+/* 2.4초 */
+@keyframes redraw-2-4s {
+
+  0%,
+  99.5%,
+  100% {
+    height: 30px;
+  }
+
+  1.66% {
+    height: 100%;
+  }
+
+  98% {
+    height: 100%;
+  }
+}
+
+/* 2한파판 그래프바 애니메이션 
+redraw-2s 2초로 고정 그 외 위 키프레임 보고 수정 */
+.main.-cold .graph-bar {
+  animation: redraw-2s 145s infinite 3s;
+}
